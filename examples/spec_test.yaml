@@ -1,0 +1,8 @@
+# Тесты из спецификации УВМ (вариант №12)
+- op: load_const   # A=3, B=154
+  value: 154
+- op: read         # A=0, B=29
+  offset: 29
+- op: write        # A=6, B=5
+  offset: 5
+- op: le           # A=5
