@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from uvm.assembler import AssemblerError, assemble
+from uvm.encoder import encode, format_bytes
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -17,16 +18,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--test",
         action="store_true",
-        help="вывести промежуточное представление",
+        help="вывести поля команд и машинный код",
     )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     """Запустить ассемблер.
-
-    Двоичный файл на этапе 1 не создаётся: формирование
-    машинного кода относится к этапу 2.
 
     Args:
         argv: Аргументы командной строки без имени программы.
@@ -37,13 +35,17 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         program = assemble(args.source.read_text(encoding="utf-8"))
+        code = encode(program)
+        args.output.write_bytes(code)
     except (OSError, UnicodeError, AssemblerError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return 1
     if args.test:
         for instruction in program:
             print(instruction.fields())
+        print(format_bytes(code))
     print(f"Ассемблировано команд: {len(program)}")
+    print(f"Размер двоичного файла: {len(code)} байт")
     return 0
 
 

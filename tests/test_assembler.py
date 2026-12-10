@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import os
 import unittest
 from pathlib import Path
 
@@ -34,7 +35,7 @@ class SpecificationTest(unittest.TestCase):
         """В режиме тестирования выводятся поля и значения."""
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            code = main([str(EXAMPLE), "unused.bin", "--test"])
+            code = main([str(EXAMPLE), os.devnull, "--test"])
         self.assertEqual(code, 0)
         self.assertEqual(
             output.getvalue().splitlines()[:4],
