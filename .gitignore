@@ -7,6 +7,7 @@ build/
 dist/
 *.egg-info/
 *.bin
+dump*.xml
 *.zip
 .idea/
 .vscode/

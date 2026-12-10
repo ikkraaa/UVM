@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
-# Использование: ./run.sh test | asm <source.yaml> <output.bin> [--test]
+# Использование: ./run.sh test | asm <source.yaml> <out.bin> [--test] |
+#                run <program.bin> <dump.xml> <start> <end>
 set -e
 cd_root=$(dirname "$0")
 export PYTHONPATH="$cd_root/src"
@@ -11,5 +12,6 @@ command=$1
 case "$command" in
     test) exec "$PYTHON" -m unittest discover -s "$cd_root/tests" -v ;;
     asm) exec "$PYTHON" -m uvm.asm_cli "$@" ;;
-    *) echo "Использование: $0 test|asm [аргументы]" >&2; exit 2 ;;
+    run) exec "$PYTHON" -m uvm.interp_cli "$@" ;;
+    *) echo "Использование: $0 test|asm|run [аргументы]" >&2; exit 2 ;;
 esac

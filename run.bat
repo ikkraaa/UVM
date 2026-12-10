@@ -5,7 +5,8 @@ set "PYTHONDONTWRITEBYTECODE=1"
 set "PYTHONUTF8=1"
 if "%~1"=="test" goto test
 if "%~1"=="asm" goto asm
-echo Использование: run.bat test^|asm [аргументы]
+if "%~1"=="run" goto run
+echo Использование: run.bat test^|asm^|run [аргументы]
 exit /b 2
 
 :test
@@ -14,4 +15,8 @@ exit /b %errorlevel%
 
 :asm
 python -m uvm.asm_cli %2 %3 %4 %5
+exit /b %errorlevel%
+
+:run
+python -m uvm.interp_cli %2 %3 %4 %5
 exit /b %errorlevel%
