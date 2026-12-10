@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 
 from uvm.assembler import AssemblerError, assemble
-from uvm.cli import main
-from uvm.isa import Instruction
+from uvm.asm_cli import main
+from uvm.isa import SPECS_BY_OPCODE, Instruction
 
 EXAMPLE = Path(__file__).parent.parent / "examples" / "spec_test.yaml"
 SPEC_PROGRAM = [
@@ -25,6 +25,10 @@ class SpecificationTest(unittest.TestCase):
         """Поля совпадают с приведёнными в спецификации."""
         source = EXAMPLE.read_text(encoding="utf-8")
         self.assertEqual(assemble(source), SPEC_PROGRAM)
+
+    def test_opcodes_are_unique(self):
+        """Каждая команда находится по своему коду операции."""
+        self.assertEqual(sorted(SPECS_BY_OPCODE), [0, 3, 5, 6])
 
     def test_cli_output(self):
         """В режиме тестирования выводятся поля и значения."""

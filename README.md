@@ -10,7 +10,7 @@
 
 - `src/uvm/isa.py` — описание команд и промежуточного представления;
 - `src/uvm/assembler.py` — разбор YAML и проверка программы;
-- `src/uvm/cli.py` — интерфейс командной строки;
+- `src/uvm/asm_cli.py` — командная строка ассемблера;
 - `tests/` — модульные тесты;
 - `examples/spec_test.yaml` — тесты из спецификации УВМ.
 
@@ -37,7 +37,7 @@
 
 ## Настройки
 
-Аргументы ассемблера:
+Аргументы ассемблера (`./run.sh asm`):
 
 | Аргумент | Назначение |
 |----------|------------|
@@ -61,7 +61,7 @@ run.bat test         # Windows
 ## Пример использования
 
 ```sh
-./run.sh examples/spec_test.yaml program.bin --test
+./run.sh asm examples/spec_test.yaml program.bin --test
 ```
 
 В Windows вместо `./run.sh` используется `run.bat`. Вывод:

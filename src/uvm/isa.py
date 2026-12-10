@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+OPCODE_BITS = 3
+
 
 @dataclass(frozen=True)
 class CommandSpec:
@@ -44,4 +46,8 @@ COMMANDS: dict[str, CommandSpec] = {
     "read": CommandSpec(0, 1, "offset", 5),
     "write": CommandSpec(6, 1, "offset", 5),
     "le": CommandSpec(5, 1),
+}
+
+SPECS_BY_OPCODE: dict[int, CommandSpec] = {
+    spec.opcode: spec for spec in COMMANDS.values()
 }
