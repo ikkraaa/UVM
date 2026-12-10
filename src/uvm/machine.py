@@ -23,6 +23,7 @@ class Machine:
             COMMANDS["load_const"].opcode: self._load_const,
             COMMANDS["read"].opcode: self._read,
             COMMANDS["write"].opcode: self._write,
+            COMMANDS["le"].opcode: self._less_or_equal,
         }
 
     def run(self) -> None:
@@ -62,3 +63,10 @@ class Machine:
         value = self._pop()
         address = self._pop() + instruction.b
         self.memory.write(address, value)
+
+    def _less_or_equal(self, _: Instruction) -> None:
+        """Записать в память результат сравнения первый <= второй."""
+        first = self._pop()
+        second = self._pop()
+        address = self._pop()
+        self.memory.write(address, int(first <= second))

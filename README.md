@@ -118,3 +118,15 @@ A=5
   <cell address="400" value="11" />
   <cell address="401" value="22" />
 ```
+
+### Операция `<=`
+
+Программа `examples/le_demo.yaml` сравнивает числа 3, 7 и 9 с 7.
+Результат равен 1, если условие выполнено, иначе 0.
+
+```sh
+./run.sh asm examples/le_demo.yaml program.bin
+./run.sh run program.bin dump.xml 400 402
+```
+
+Значения ячеек 400–402: `1, 1, 0`.
