@@ -18,7 +18,11 @@
 - `src/uvm/dump.py` — дамп памяти в XML;
 - `src/uvm/interp_cli.py` — командная строка интерпретатора;
 - `tests/` — модульные тесты;
-- `examples/spec_test.yaml` — тесты из спецификации УВМ.
+- `examples/spec_test.yaml` — тесты из спецификации УВМ;
+- `examples/copy_array.yaml` — копирование массива;
+- `examples/le_demo.yaml` — проверка команды `<=`;
+- `examples/task_le224.yaml` — тестовая задача;
+- `examples/example1.yaml` … `example3.yaml` — другие вычисления.
 
 ## Язык ассемблера
 

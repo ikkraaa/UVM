@@ -6,7 +6,7 @@ set "PYTHONUTF8=1"
 if "%~1"=="test" goto test
 if "%~1"=="asm" goto asm
 if "%~1"=="run" goto run
-echo Использование: run.bat test^|asm^|run [аргументы]
+echo Usage: run.bat test^|asm^|run [args]
 exit /b 2
 
 :test
